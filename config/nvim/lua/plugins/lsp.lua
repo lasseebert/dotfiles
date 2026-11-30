@@ -28,12 +28,20 @@ vim.lsp.config('*', {
   capabilities = require('blink.cmp').get_lsp_capabilities(),
 })
 
--- Resolve the shell from the buffer's project so worktrees use their own bundle.
+local landfolk_repo = vim.fn.expand('~/code/landfolk')
+local landfolk_api = landfolk_repo .. '/apps/api'
+
+-- Use the Landfolk API workspace even for Ruby files outside the checkout.
+local function ruby_root(_, on_dir)
+  if vim.fn.filereadable(landfolk_repo .. '/flake.nix') == 1 and vim.fn.filereadable(landfolk_api .. '/Gemfile') == 1 then
+    on_dir(landfolk_api)
+  end
+end
+
 local function ruby_command(command)
   return function(dispatchers, config)
-    local repo_root = assert(vim.fs.root(config.root_dir, 'flake.nix'), 'Ruby LSP requires an API Nix shell')
     return vim.lsp.rpc.start(
-      { 'nix', 'develop', repo_root .. '#api', '-c', 'bash', '-c', command },
+      { 'nix', 'develop', landfolk_repo .. '#api', '-c', 'bash', '-c', command },
       dispatchers,
       { cwd = config.root_dir }
     )
@@ -58,12 +66,12 @@ vim.lsp.config('ruby_lsp', {
     (bundle check || bundle install) >&2
     exec bundle exec ruby-lsp
   ]]),
-  root_markers = { 'Gemfile.lock', 'Gemfile' },
+  root_dir = ruby_root,
 })
 
 vim.lsp.config('sorbet', {
   cmd = ruby_command('bundle exec srb tc --lsp --disable-watchman'),
-  root_markers = { 'Gemfile.lock', 'Gemfile' },
+  root_dir = ruby_root,
 })
 
 local function definition_in_tab()
