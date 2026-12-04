@@ -31,8 +31,18 @@ vim.lsp.config('*', {
 local landfolk_repo = vim.fn.expand('~/code/landfolk')
 local landfolk_api = landfolk_repo .. '/apps/api'
 
--- Use the Landfolk API workspace even for Ruby files outside the checkout.
-local function ruby_root(_, on_dir)
+-- Index the checkout that owns the API file. Keep the main checkout as a fallback for other Ruby files.
+local function ruby_root(bufnr, on_dir)
+  local repo = vim.fs.root(bufnr, 'flake.nix')
+  if repo then
+    local api = repo .. '/apps/api'
+    local file = vim.api.nvim_buf_get_name(bufnr)
+    if vim.startswith(file, api .. '/') and vim.fn.filereadable(api .. '/Gemfile') == 1 then
+      on_dir(api)
+      return
+    end
+  end
+
   if vim.fn.filereadable(landfolk_repo .. '/flake.nix') == 1 and vim.fn.filereadable(landfolk_api .. '/Gemfile') == 1 then
     on_dir(landfolk_api)
   end
@@ -40,8 +50,9 @@ end
 
 local function ruby_command(command)
   return function(dispatchers, config)
+    local repo = vim.fs.dirname(vim.fs.dirname(config.root_dir))
     return vim.lsp.rpc.start(
-      { 'nix', 'develop', landfolk_repo .. '#api', '-c', 'bash', '-c', command },
+      { 'nix', 'develop', repo .. '#api', '-c', 'bash', '-c', command },
       dispatchers,
       { cwd = config.root_dir }
     )
