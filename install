@@ -21,6 +21,7 @@ run()
 symlink_files() {
   echo "Symlinking dotfiles..."
   files=(
+  agents/skills
   XCompose
   Xmodmap
   config/awesome
