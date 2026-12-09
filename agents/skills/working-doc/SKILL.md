@@ -49,7 +49,7 @@ Create and continuously maintain one Markdown working document for the current t
 
 - Use checkable, actionable bullets: `- [ ]` for pending work and `- [x]` for completed work.
 - Prefer a few top-level bullets, each representing a meaningful chunk of work. Add nested subtasks only when they are independently useful to track; avoid speculative detail and test-by-test checklists.
-- Tests and other checks are implicit in every bullet; never add them to the plan as tasks or subtasks. Code review is also implicit and never a plan item. Record relevant guidance, results, and gaps in Findings instead.
+- Testing, formatting, linting, and documentation updates are implicit requirements of every bullet. Never add them to the plan as separate tasks or subtasks. Before marking a bullet complete, run the relevant tests (if any), run the applicable formatting and linting checks, and check whether any documentation needs updating. Make necessary corrections and documentation updates, and verify that all applicable checks pass before marking the bullet complete. Code review is also implicit and never a plan item. Record relevant guidance, results, and gaps in Findings instead.
 - Do not add a PR summary or handoff task. The person writes the PR description; maintain the working document's progress overview throughout the task.
 - Keep completed items checked in place so progress remains visible. Check a parent only when its required subtasks are complete.
 - Add, refine, or reorder tasks as understanding changes. Mark blocked work with its blocker and what would unblock it.
