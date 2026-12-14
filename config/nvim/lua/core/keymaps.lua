@@ -4,6 +4,15 @@ vim.keymap.set({ 'n', 'v' }, '<Space>', '<Nop>', { silent = true })
 -- delete single character without copying into register
 vim.keymap.set('n', 'x', '"_x')
 
+vim.keymap.set('n', '<C-q>', function()
+  local namespace = vim.api.nvim_create_namespace('nvim.multicursor')
+  if #vim.api.nvim_buf_get_extmarks(0, namespace, 0, -1, { limit = 1 }) == 0 then
+    vim.cmd.normal({ args = { vim.keycode('<C-q>') }, bang = true })
+  else
+    vim.api.nvim_buf_clear_namespace(0, namespace, 0, -1)
+  end
+end, { desc = 'Clear multicursors or enter Visual Block mode' })
+
 -- Vertical scroll and center
 vim.keymap.set('n', '<C-d>', '<C-d>zz')
 vim.keymap.set('n', '<C-u>', '<C-u>zz')
