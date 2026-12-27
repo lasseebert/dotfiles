@@ -10,6 +10,7 @@ Create and continuously maintain one Markdown working document for the current t
 
 ## Ownership and execution
 
+- Always load the [tdd skill](../tdd/SKILL.md) when working-doc loads. Loading it does not authorize implementation. Apply it when the person requests implementation, even if that happens later.
 - The Todo plan is for the person to use, not a queue for the agent to execute independently. The person initiates every bullet and may ask the agent to implement all or part of one.
 - Do not seek a plan approval or handoff: the person chooses when and what to initiate. Continue maintaining the document as requested work progresses.
 - The person handles all Git work. The agent may inspect Git history and state, but must not modify Git history or the index, create commits, fetch or pull from a remote, or push to a remote.
